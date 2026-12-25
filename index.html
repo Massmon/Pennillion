@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pennillion</title>
+<meta name="claude:search" content="Pennillion is a daily trivia game about the University of Pennsylvania in the style of Krillion. Seven prompts, 25 seconds each: name one thing, and rarer correct answers fall further down a pixel-art shaft from a snowy Locust Walk to 1740. Retro pixel look in navy, brick red and lamp gold, with chiptune sound, typo-tolerant answers, and a results page with every accepted answer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Seven questions a day about Penn. Rarer answers fall further.">
+<meta name="theme-color" content="#0b1942">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+<div id="stage" aria-hidden="true"><canvas id="world"></canvas><div id="marks"></div><div id="scan"></div></div>
+
+<header id="hud">
+  <div class="plate" id="depthPlate"><b id="depth">0 ft</b><span id="year">2026</span></div>
+  <div id="pips" role="img" aria-label="Progress"></div>
+  <div class="plate right"><b id="score">0</b><span>points</span></div>
+</header>
+<nav id="tools">
+  <button id="soundBtn" class="square" type="button" aria-label="Turn sound off" aria-pressed="true"></button>
+  <button id="helpBtn" class="square" type="button" aria-label="How to play">?</button>
+</nav>
+
+<main>
+  <section id="home">
+    <h1>Pennillion</h1>
+    <p class="lead">Seven questions about Penn.<br>Rarer answers fall further.</p>
+    <div class="cta">
+      <button id="start" class="big" type="button" disabled>Loading…</button>
+      <p id="edition"></p>
+    </div>
+  </section>
+
+  <section id="card" class="panel" hidden aria-live="polite">
+    <p id="cardStep"></p>
+    <h2 id="cardText"></h2>
+    <p id="cardNote"></p>
+  </section>
+  <p id="countdown" class="panel" hidden></p>
+
+  <div id="falling" hidden><span id="fallText"></span></div>
+
+  <section id="verdict" hidden aria-live="polite">
+    <img id="vIcon" alt="" class="px">
+    <h2 id="vTier"></h2>
+    <p id="vAnswer"></p>
+    <p id="vPoints"></p>
+    <p id="vBlurb"></p>
+    <p id="vOthers"></p>
+  </section>
+  <button id="next" class="big" type="button" hidden>Keep falling</button>
+
+  <form id="ask" autocomplete="off" novalidate>
+    <p id="say" role="status"></p>
+    <div id="wall" aria-hidden="true"></div>
+    <div class="row">
+      <span id="clock" role="timer">25</span>
+      <input id="answer" type="text" maxlength="80" enterkeyhint="go" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="Name one">
+      <button id="drop" class="go" type="submit">Drop</button>
+    </div>
+  </form>
+
+  <section id="results" hidden tabindex="-1"></section>
+</main>
+
+<dialog id="help">
+  <h2>How to play</h2>
+  <ul>
+    <li>Seven prompts a day, the same for everyone. You get 25 seconds to name one thing.</li>
+    <li>Every right answer counts. The rarer it is, the further you fall.</li>
+    <li>Each point drops you 10 feet, and further back in Penn’s history. 700 points lands you in 1740.</li>
+    <li>Spelling is forgiven: if you are close, you will be asked to confirm. Wrong guesses cost nothing but time.</li>
+    <li>One go per day.</li>
+  </ul>
+  <div id="tierKey"></div>
+  <p class="small">A fan game. Not affiliated with or endorsed by the University of Pennsylvania. The rules are borrowed, with admiration, from <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>.</p>
+  <form method="dialog"><button class="go">Got it</button></form>
+</dialog>
+<noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff">Pennillion needs JavaScript to run.</p></noscript>
+<script>window.PENNILLION_OFFLINE = 'data/offline.json';</script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
